@@ -24,10 +24,17 @@ def apply_operation(num: int, operation: str) -> int:
     # default case: append
     return int(str(num) + operation)
 
-for round in range(3):
-    next_nums = set()
+# part 2: go until we reach steady state
+while True:
+    next_nums = set(possible_nums) # new in part 2: init with what we already have
     for num in possible_nums:
         for operation in buttons:
-            next_nums.add(apply_operation(num, operation))
-    possible_nums = possible_nums.union(next_nums)
+            # part 2 inclusion: ignore if > 10000
+            next_num = apply_operation(num, operation)
+            if next_num < 10000:
+                next_nums.add(next_num)
+    # no difference, steady state
+    if len(next_nums.difference(possible_nums)) == 0:
+        break
+    possible_nums = next_nums
 print(sum(possible_nums))
